@@ -16,12 +16,6 @@ Chess puzzles – over 500 challenges. Solve mate-in-1, mate-in-2 and material-w
 - Installable as an app (PWA) on Android, Windows and other platforms, and works offline
 
 
-
-## Adding or editing puzzles
-
-Puzzles are stored in `js/puzzles.js`. Each puzzle has a stable `id`; keep it unique and never reuse an id, because saved progress is stored by id.
-
-
 ## Credits
 
 - Chess rules and move generation: [chess.js](https://github.com/jhlywa/chess.js) by Jeff Hlywa, licensed under the BSD 2-Clause License (included in `js/chess.js`).
