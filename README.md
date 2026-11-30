@@ -27,6 +27,4 @@ Puzzles are stored in `js/puzzles.js`. Each puzzle has a stable `id`; keep it un
 - Chess rules and move generation: [chess.js](https://github.com/jhlywa/chess.js) by Jeff Hlywa, licensed under the BSD 2-Clause License (included in `js/chess.js`).
 - Chess piece symbols: Unicode characters.
 
-## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
