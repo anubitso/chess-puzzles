@@ -15,46 +15,12 @@ Chess puzzles – over 500 challenges. Solve mate-in-1, mate-in-2 and material-w
 - Board colour themes: classic, green & white, orange & white, blue & white, light gray & white
 - Installable as an app (PWA) on Android, Windows and other platforms, and works offline
 
-## Installing as an app
 
-1. Open the link above in Chrome or Edge.
-2. Click the install icon in the address bar, or choose **Install app** / **Add to Home screen** from the browser menu.
-
-## Running locally
-
-The game uses ES features and a service worker, so open it through a local server instead of directly from the file system:
-
-```bash
-git clone https://github.com/anubitso/chess-puzzles.git
-cd chess-puzzles
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000 in your browser.
-
-## Project structure
-
-```
-chess-puzzles/
-├── index.html        Page structure
-├── manifest.json     PWA manifest (name, icons, colours)
-├── sw.js             Service worker (offline support)
-├── css/
-│   └── style.css     Styles and board themes
-├── js/
-│   ├── chess.js      chess.js chess engine/rules library (third-party)
-│   ├── puzzles.js    Puzzle data
-│   └── app.js        Game logic, translations, timer, scoring
-└── icons/            App icons
-```
 
 ## Adding or editing puzzles
 
 Puzzles are stored in `js/puzzles.js`. Each puzzle has a stable `id`; keep it unique and never reuse an id, because saved progress is stored by id.
 
-## Version history
-
-See [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
