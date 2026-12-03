@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.3
+
+### Added
+- Settings panel opened by a square gear button: language, board colours and game mode in one place. On desktop the button sits above the progress bar on the right.
+- Game modes: **Normal** (no timer, no points) and **Challenge** (timer and points, the previous behaviour). The choice is saved.
+- Three new board themes: dark gray & light gray, dark brown & dark yellow, dark green & light green.
+
+### Changed
+- The language and board colour options were moved out of the top bar into the settings panel.
+
 ## V5.2
 
 ### Fixed
