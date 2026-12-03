@@ -14,21 +14,7 @@
 </head>
 <body>
 <div class="topbar">
-  <label class="lang-switch">
-    <span class="lang-icon" aria-hidden="true">🌐</span>
-    <select id="langSelect" aria-label="Language">
-      <option value="en">English</option>
-      <option value="fa">فارسی</option>
-      <option value="ru">Русский</option>
-      <option value="zh">中文</option>
-      <option disabled>──────────</option>
-      <option value="theme:classic" data-i18n="boardClassic"></option>
-      <option value="theme:green" data-i18n="boardGreen"></option>
-      <option value="theme:orange" data-i18n="boardOrange"></option>
-      <option value="theme:blue" data-i18n="boardBlue"></option>
-      <option value="theme:gray" data-i18n="boardGray"></option>
-    </select>
-  </label>
+  <button class="settings-btn" data-open-settings aria-label="Settings">⚙</button>
 </div>
 
 <div class="header">
@@ -65,6 +51,10 @@
       <div class="subtitle" data-i18n="subtitle"></div>
     </div>
 
+    <div class="sidebar-settings">
+      <button class="settings-btn" data-open-settings aria-label="Settings">⚙</button>
+    </div>
+
     <div class="progress-bar-wrap">
       <span data-i18n="progress"></span>
       <div class="progress-bar"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
@@ -89,6 +79,46 @@
       <div data-i18n-html="helpFlip"></div>
       <div data-i18n-html="helpSave"></div>
       <div data-i18n-html="helpKeys"></div>
+    </div>
+  </div>
+</div>
+
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-panel" role="dialog" aria-modal="true">
+    <div class="settings-head">
+      <span data-i18n="settingsTitle"></span>
+      <button class="modal-close" id="settingsClose">×</button>
+    </div>
+    <div class="settings-body">
+      <label class="settings-field">
+        <span data-i18n="settingsLang"></span>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="fa">فارسی</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+        </select>
+      </label>
+      <label class="settings-field">
+        <span data-i18n="settingsBoard"></span>
+        <select id="boardSelect">
+          <option value="classic" data-i18n="boardClassic"></option>
+          <option value="green" data-i18n="boardGreen"></option>
+          <option value="orange" data-i18n="boardOrange"></option>
+          <option value="blue" data-i18n="boardBlue"></option>
+          <option value="gray" data-i18n="boardGray"></option>
+          <option value="darkgray" data-i18n="boardDarkGray"></option>
+          <option value="brownyellow" data-i18n="boardBrownYellow"></option>
+          <option value="darkgreen" data-i18n="boardDarkGreen"></option>
+        </select>
+      </label>
+      <div class="settings-field">
+        <span data-i18n="settingsMode"></span>
+        <div class="mode-switch">
+          <button class="mode-btn" data-mode="normal" data-i18n="modeNormal"></button>
+          <button class="mode-btn" data-mode="challenge" data-i18n="modeChallenge"></button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
