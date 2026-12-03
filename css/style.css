@@ -531,7 +531,11 @@ body {
   border-radius: 8px;
   color: #d4c4a0;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
 }
 .mode-btn.active { background: #3b2a14; border-color: #a07035; color: #ffd866; }
+
+/* V5.4: locked hint button */
+.btn:disabled, .btn.locked { opacity: 0.45; cursor: not-allowed; }
