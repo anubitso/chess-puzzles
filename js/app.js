@@ -72,6 +72,16 @@ const LANGS = {
     boardOrange: "Board: Orange & White",
     boardBlue: "Board: Blue & White",
     boardGray: "Board: Light Gray & White",
+    settingsTitle: "Settings",
+    settingsLang: "Language",
+    settingsBoard: "Board colours",
+    settingsMode: "Game mode",
+    modeNormal: "Normal (no timer, no points)",
+    modeChallenge: "Challenge (timer & points)",
+    normalSolved: "Solved!",
+    boardDarkGray: "Board: Dark Gray & Light Gray",
+    boardBrownYellow: "Board: Dark Brown & Dark Yellow",
+    boardDarkGreen: "Board: Dark Green & Light Green",
   },
   fa: {
     pageTitle: "شطرنج پازل - Chess Puzzles",
@@ -132,6 +142,16 @@ const LANGS = {
     boardOrange: "تخته: نارنجی و سفید",
     boardBlue: "تخته: آبی و سفید",
     boardGray: "تخته: خاکستری روشن و سفید",
+    settingsTitle: "تنظیمات",
+    settingsLang: "زبان",
+    settingsBoard: "رنگ تخته",
+    settingsMode: "حالت بازی",
+    modeNormal: "نرمال (بدون تایمر و امتیاز)",
+    modeChallenge: "چالشی (تایمر و امتیاز)",
+    normalSolved: "حل شد!",
+    boardDarkGray: "تخته: خاکستری تیره و خاکستری روشن",
+    boardBrownYellow: "تخته: قهوه‌ای تیره و زرد تیره",
+    boardDarkGreen: "تخته: سبز تیره و سبز روشن",
   },
   ru: {
     pageTitle: "Шахматные задачи - Chess Puzzles",
@@ -192,6 +212,16 @@ const LANGS = {
     boardOrange: "Доска: оранжевая и белая",
     boardBlue: "Доска: синяя и белая",
     boardGray: "Доска: светло-серая и белая",
+    settingsTitle: "Настройки",
+    settingsLang: "Язык",
+    settingsBoard: "Цвет доски",
+    settingsMode: "Режим игры",
+    modeNormal: "Обычный (без таймера и очков)",
+    modeChallenge: "Испытание (таймер и очки)",
+    normalSolved: "Решено!",
+    boardDarkGray: "Доска: тёмно-серая и светло-серая",
+    boardBrownYellow: "Доска: тёмно-коричневая и тёмно-жёлтая",
+    boardDarkGreen: "Доска: тёмно-зелёная и светло-зелёная",
   },
   zh: {
     pageTitle: "国际象棋谜题 - Chess Puzzles",
@@ -252,6 +282,16 @@ const LANGS = {
     boardOrange: "棋盘：橙白",
     boardBlue: "棋盘：蓝白",
     boardGray: "棋盘：浅灰白",
+    settingsTitle: "设置",
+    settingsLang: "语言",
+    settingsBoard: "棋盘颜色",
+    settingsMode: "游戏模式",
+    modeNormal: "普通（无计时和积分）",
+    modeChallenge: "挑战（计时和积分）",
+    normalSolved: "已解决！",
+    boardDarkGray: "棋盘：深灰浅灰",
+    boardBrownYellow: "棋盘：深棕深黄",
+    boardDarkGreen: "棋盘：深绿浅绿",
   }
 };
 
@@ -264,6 +304,7 @@ const STORAGE_SCORES = 'chessPuzzleScores_v1';        // best score per puzzle i
 const STORAGE_LANG = 'chessPuzzleLang_v1';
 const STORAGE_BOARD = 'chessPuzzleBoard_v1';        // board colour theme
 const STORAGE_TIMES = 'chessPuzzleSolveTimes_v1';   // solve time (ms) per puzzle id
+const STORAGE_MODE = 'chessPuzzleMode_v1';            // 'normal' or 'challenge'
 
 const PIECE_GLYPHS = { 'k':'♚','q':'♛','r':'♜','b':'♝','n':'♞','p':'♟' };
 
@@ -273,10 +314,15 @@ const BOARD_THEMES = {
   green:   { light: '#ffffff', dark: '#6a9b4c', coord: 'rgba(255, 255, 255, 0.95)' },
   orange:  { light: '#ffffff', dark: '#e8862a', coord: 'rgba(255, 255, 255, 0.95)' },
   blue:    { light: '#ffffff', dark: '#5b8fc7', coord: 'rgba(255, 255, 255, 0.95)' },
-  gray:    { light: '#ffffff', dark: '#c4c8cc', coord: 'rgba(40, 40, 40, 0.8)' }
+  gray:    { light: '#ffffff', dark: '#c4c8cc', coord: 'rgba(40, 40, 40, 0.8)' },
+  darkgray:    { light: '#d9dcdf', dark: '#5f6368', coord: 'rgba(255, 255, 255, 0.92)' },
+  brownyellow: { light: '#c9a227', dark: '#5c3a1e', coord: 'rgba(245, 230, 200, 0.92)' },
+  darkgreen:   { light: '#c6e3a1', dark: '#3e7233', coord: 'rgba(255, 255, 255, 0.95)' }
 };
+let currentBoardTheme = 'classic';
 function applyBoardTheme(name) {
   if (!BOARD_THEMES[name]) name = 'classic';
+  currentBoardTheme = name;
   const th = BOARD_THEMES[name];
   const st = document.documentElement.style;
   st.setProperty('--sq-light', th.light);
@@ -352,7 +398,8 @@ function t(key, vars) {
 }
 
 function isModalOpen() {
-  return document.getElementById('modalOverlay').classList.contains('active');
+  return document.getElementById('modalOverlay').classList.contains('active') ||
+         document.getElementById('settingsOverlay').classList.contains('active');
 }
 
 // === Progress storage ===
@@ -456,12 +503,13 @@ function updateTimerUI() {
   const timeEl = document.getElementById('timerTime');
   const tierEl = document.getElementById('timerTier');
   if (!chip) return;
+  if (!isChallenge()) return;
   if (solvedThisRun || alreadySolved) {
     const hasTime = solvedElapsed !== null;
     const tier = hasTime ? tierForElapsed(solvedElapsed) : tierForPoints(solvedPoints || 0);
     chip.className = 'timer-chip done ' + tier;
     timeEl.textContent = hasTime ? '✓ ' + fmtSeconds(solvedElapsed) : t('solvedBadge');
-    tierEl.textContent = t('earned', { pts: plusN(solvedPoints || 0) });
+    tierEl.textContent = (solvedPoints !== null) ? t('earned', { pts: plusN(solvedPoints) }) : '';
   } else {
     const remain = Math.max(0, Math.ceil((TIME_LIMIT_MS - timerElapsed) / 1000));
     const tier = tierForElapsed(timerElapsed);
@@ -694,6 +742,21 @@ function onPuzzleSolved() {
   if (solvedThisRun) return;
   const puzzle = PUZZLES[currentPuzzleIdx];
 
+  // Normal mode: no clock and no points, only the progress is recorded
+  if (!isChallenge()) {
+    if (!alreadySolved) {
+      markCompleted(puzzle.id);
+      recordAttempt(puzzle.id, true);
+    }
+    alreadySolved = true;
+    solvedThisRun = true;
+    updateProgressUI();
+    updateSolvedBadge();
+    showToast(t('normalSolved'), 2500);
+    renderBoard();
+    return;
+  }
+
   // Replaying a puzzle that was already solved: nothing changes (no clock, no points)
   if (alreadySolved) {
     showToast(t('replayNoChange'), 3000);
@@ -769,7 +832,7 @@ function loadPuzzle(idx, opts) {
   if (solvedBefore || !(opts && opts.keepTimer)) timerElapsed = 0;
   timerLast = Date.now();
   alreadySolved = solvedBefore;
-  timerRunning = !solvedBefore;
+  timerRunning = !solvedBefore && isChallenge();
   solvedThisRun = false;
   solvedElapsed = null;
   solvedPoints = null;
@@ -943,6 +1006,37 @@ function applyLanguage(code) {
   }
 }
 
+// === Settings panel and game mode ===
+function isChallenge() { return gameMode === 'challenge'; }
+let gameMode = 'challenge';   // 'challenge': clock + points | 'normal': neither
+
+function openSettings() {
+  document.getElementById('langSelect').value = currentLang;
+  document.getElementById('boardSelect').value = currentBoardTheme;
+  updateModeUI();
+  document.getElementById('settingsOverlay').classList.add('active');
+}
+function closeSettings() {
+  document.getElementById('settingsOverlay').classList.remove('active');
+}
+function applyGameMode(mode) {
+  gameMode = (mode === 'normal') ? 'normal' : 'challenge';
+  try { localStorage.setItem(STORAGE_MODE, gameMode); } catch(e) {}
+  if (!isChallenge()) timerRunning = false;
+  else timerRunning = !alreadySolved && !solvedThisRun;
+  updateModeUI();
+  updateTimerUI();
+}
+function updateModeUI() {
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === gameMode);
+  });
+  const chip = document.getElementById('timerChip');
+  if (chip) chip.style.display = isChallenge() ? '' : 'none';
+  const sb = document.getElementById('scoreBox');
+  if (sb) sb.style.display = isChallenge() ? '' : 'none';
+}
+
 // === Event listeners ===
 document.getElementById('btnPrev').addEventListener('click', prevPuzzle);
 document.getElementById('btnNext').addEventListener('click', nextPuzzle);
@@ -955,14 +1049,20 @@ document.getElementById('modalOverlay').addEventListener('click', (e) => {
   if (e.target === e.currentTarget) closeModal();
 });
 document.getElementById('langSelect').addEventListener('change', (e) => {
-  const v = e.target.value;
-  if (v.indexOf('theme:') === 0) {
-    applyBoardTheme(v.slice(6));
-    e.target.value = currentLang;   // keep the selected language shown
-  } else {
-    applyLanguage(v);
-  }
-  e.target.blur();   // keep keyboard shortcuts working after choosing a language
+  applyLanguage(e.target.value);
+});
+document.getElementById('boardSelect').addEventListener('change', (e) => {
+  applyBoardTheme(e.target.value);
+});
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyGameMode(btn.dataset.mode));
+});
+document.querySelectorAll('[data-open-settings]').forEach(btn => {
+  btn.addEventListener('click', openSettings);
+});
+document.getElementById('settingsClose').addEventListener('click', closeSettings);
+document.getElementById('settingsOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeSettings();
 });
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -976,7 +1076,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 document.addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'SELECT') return;
   if (isModalOpen()) {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') { closeSettings(); closeModal(); }
     return;
   }
   const rtl = LANG_META[currentLang].dir === 'rtl';
@@ -1004,6 +1104,13 @@ document.addEventListener('keydown', (e) => {
   applyBoardTheme(board);
 
   migrateScores();
+
+  let mode = 'challenge';
+  try {
+    if (localStorage.getItem(STORAGE_MODE) === 'normal') mode = 'normal';
+  } catch(e) {}
+  gameMode = mode;
+  updateModeUI();
   const progress = loadProgress();
   let startIdx = 0;
   if (progress.currentId !== null) {
