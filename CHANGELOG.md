@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.4
+
+- Added a 30-second limit before the Hint button can be used on each puzzle. The button is disabled until then.
+- Added Japanese, Korean and Spanish languages.
+- Added new board colours: pink & white and pink & purple.
+- Various fixes and improvements.
+
+> **Note:** If you already opened the game, you may not see the new version right away. Press **Ctrl+F5** (or clear the site data and reload) to load the latest version.
+
 ## V5.3
 
 ### Added
