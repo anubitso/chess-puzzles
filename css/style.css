@@ -455,3 +455,83 @@ body {
   .main-content { flex-direction: row; }
   html[dir="rtl"] .main-content { flex-direction: row-reverse; }
 }
+
+/* ===== V5.3 additions: settings button, settings panel, game modes ===== */
+.settings-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #2a1f15;
+  border: 1px solid #4a3825;
+  border-radius: 8px;
+  color: #f5d99a;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.settings-btn:hover { border-color: #6b5236; }
+
+/* Desktop: settings button sits above the progress bar, on the right */
+.sidebar-settings { display: none; direction: ltr; justify-content: flex-end; }
+@media (min-width: 920px) {
+  .topbar { display: none; }
+  .sidebar-settings { display: flex; }
+}
+
+.settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.settings-overlay.active { display: flex; }
+.settings-panel {
+  width: 100%;
+  max-width: 380px;
+  background: #2a1f15;
+  border: 1px solid #4a3825;
+  border-radius: 12px;
+  color: #f0e6d2;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #4a3825;
+  color: #f5d99a;
+  font-weight: bold;
+}
+.settings-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.settings-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #b8a080; }
+.settings-field select {
+  background: #1a1410;
+  color: #f0e6d2;
+  border: 1px solid #4a3825;
+  border-radius: 6px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.settings-field select option { background: #2a1f15; color: #f0e6d2; }
+.mode-switch { display: flex; gap: 6px; }
+.mode-btn {
+  flex: 1;
+  padding: 10px 6px;
+  background: #1a1410;
+  border: 1px solid #4a3825;
+  border-radius: 8px;
+  color: #d4c4a0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mode-btn.active { background: #3b2a14; border-color: #a07035; color: #ffd866; }
