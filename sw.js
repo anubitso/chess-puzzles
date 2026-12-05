@@ -1,5 +1,5 @@
 // Service worker: makes the game work offline and installable as a PWA.
-const CACHE_NAME = 'chess-puzzles-v5.4';
+const CACHE_NAME = 'chess-puzzles-v5.5';
 const APP_SHELL = [
   './',
   './index.html',

@@ -11,7 +11,7 @@ Chess puzzles – over 500 challenges. Solve mate-in-1, mate-in-2 and material-w
 - Progress and best scores are saved in the browser
 - Hints, reset, board flip and keyboard shortcuts
 - Filters: all, unsolved, solved, and by puzzle type
-- Languages: English, فارسی, Русский, 中文
+- Languages: English, فارسی, Русский, 中文, 한국어, 日本語, Español.
 - Board colour themes: classic, green & white, orange & white, blue & white, light gray & white
 - Installable as an app (PWA) on Android, Windows and other platforms, and works offline
 
@@ -19,8 +19,6 @@ Chess puzzles – over 500 challenges. Solve mate-in-1, mate-in-2 and material-w
 
 1. Open the link above in Chrome or Edge.
 2. Click the install icon in the address bar, or choose **Install app** / **Add to Home screen** from the browser menu.
-
-
 
 
 
