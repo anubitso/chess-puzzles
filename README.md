@@ -12,7 +12,7 @@ Chess puzzles – over 500 challenges. Solve mate-in-1, mate-in-2 and material-w
 - Hints, reset, board flip and keyboard shortcuts
 - Filters: all, unsolved, solved, and by puzzle type
 - Languages: English, فارسی, Русский, 中文, 한국어, 日本語, Español.
-- Board colour themes: classic, green & white, orange & white, blue & white, light gray & white
+- Board colour themes: classic, green & white, orange & white, blue & white, light gray & white...
 - Installable as an app (PWA) on Android, Windows and other platforms, and works offline
 
 ## Installing as an app
